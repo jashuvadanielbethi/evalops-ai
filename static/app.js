@@ -1,3 +1,27 @@
+const hosted = document.documentElement.dataset.hosted === 'true'
+const storageKey = 'evalops.runs.v1'
+function browserRuns(){
+ return JSON.parse(localStorage.getItem(storageKey) || '[]')
+}
+function saveRun(summary,rows){
+ if(rows.length!==data.cases.length)throw Error('Incomplete run')
+ const runs=browserRuns()
+ const next=Math.max(latest.id,runs[0]?.id||0)+1
+ runs.unshift({...summary,id:next,rows})
+ localStorage.setItem(storageKey,JSON.stringify(runs.slice(0,50)))
+ return next
+}
+function reportLink(run){
+ if(!hosted)return '/report/'+run.id
+ const lines=['# EvalOps AI — LLM Evaluation Pipeline','','| Version | Run | Accuracy | Pass | Compliance | Relevance | Mean µs | Est. USD | Gate |','|---|---|---|---|---|---|---|---|---|']
+ for(const v of Object.keys(data.versions)){
+  const x=run.version===v?run:data.runs.find(item=>item.version===v)
+  lines.push('| '+[v+' '+data.versions[v],id(x),...keys.map(k=>pct(x[k])),x.us.toFixed(3),cost(x),x.correct>=data.gate?'Pass':'Fail'].join(' | ')+' |')
+ }
+ lines.push('','## '+id(run)+' · '+run.time,'')
+ for(const row of run.rows)if(!row.passed)lines.push('- '+row.id+' '+row.product+' — '+row.failure)
+ return 'data:text/markdown;charset=utf-8,'+encodeURIComponent(lines.join('\n'))
+}
 const $=s=>document.querySelector(s), main=$('main')
 const paths={
 Dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -74,7 +98,8 @@ async function execute(){
  $('#summary').innerHTML='<h2>Evaluating '+name(v)+'</h2>'
  $('#feed').innerHTML=''
  try{
- const response=await fetch('/run/'+v,{method:'POST',headers:{'X-Eval':'run'}})
+ const response=await fetch(hosted?'/api/run?version='+v:'/run/'+v,{method:'POST',headers:{'X-Eval':'run'}})
+ if(!response.ok)throw Error('Run failed')
  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader()
  let buffer='',doneID
  while(true){
@@ -84,6 +109,7 @@ async function execute(){
  const lines=buffer.split('\n');buffer=lines.pop()
  for(const line of lines){
  const x=JSON.parse(line)
+ if(hosted&&x.summary){doneID=saveRun(x.summary,rows);continue}
  if(x.done){doneID=x.done;continue}
  rows.push(x)
  if(rows.length%5===0||lines.length<5){
@@ -134,7 +160,7 @@ function results(){
  selected=r.id
  const ds=[...new Set(r.rows.flatMap(x=>[x.expected,x.actual]))]
  const worst=r.rows.filter(x=>!x.passed).sort((a,b)=>a.policy-b.policy||a.correct-b.correct||a.relevance-b.relevance).slice(0,5)
- main.innerHTML=header(3,name(r.version)+' · '+pct(r.correct)+' accuracy',`<select aria-label="Evaluation run" onchange="selected=+this.value;results()">${data.runs.map(x=>'<option value="'+x.id+'" '+(x.id===selected?'selected':'')+'>'+id(x)+' · '+x.version+' · '+time(x)+'</option>').join('')}</select><button class="outline" id="export">${icon('download')}Export CSV</button><a class="btn" download="eval_report.md" href="/report/${r.id}">${icon('download')}Download report</a>`)+
+ main.innerHTML=header(3,name(r.version)+' · '+pct(r.correct)+' accuracy',`<select aria-label="Evaluation run" onchange="selected=+this.value;results()">${data.runs.map(x=>'<option value="'+x.id+'" '+(x.id===selected?'selected':'')+'>'+id(x)+' · '+x.version+' · '+time(x)+'</option>').join('')}</select><button class="outline" id="export">${icon('download')}Export CSV</button><a class="btn" download="eval_report.md" href="${reportLink(r)}">${icon('download')}Download report</a>`)+
  `<div class="grid half"><div class="card"><h2>Confusion matrix</h2><p>Expected rows · Actual columns</p><div class="matrix">${table(['Expected',...ds],ds.map(d=>'<tr><td>'+d+'</td>'+ds.map(a=>{
  const n=r.rows.filter(x=>x.expected===d&&x.actual===a).length
  return '<td style="background:'+(n?(a===d?'rgba(104,73,239,'+Math.min(.67,.15+n*.035)+')':'#ffe1e6'):'#f6f7fb')+'">'+n+'</td>'
@@ -143,12 +169,14 @@ function results(){
  listing(r.rows,true)
 }
 async function load(){
- data=await (await fetch('/data')).json();latest=data.runs[0]
- $('footer').innerHTML='<i></i>Pipeline online<br>Local engine · '+data.cases.length+' cases'
+ data=await (await fetch(hosted?'/baseline.json':'/data')).json()
+ if(hosted)data.runs=browserRuns().concat(data.runs)
+ latest=data.runs[0]
+ $('footer').innerHTML='<i></i>Pipeline online<br>'+(hosted?'Browser history':'Local engine')+' · '+data.cases.length+' cases'
 }
 function render(){
  if(busy)return
- const i=Math.max(0,routes.indexOf(location.hash.slice(1)))
+ const i=Math.max(0,routes.indexOf(location.hash.slice(1)||location.pathname.slice(1)))
  $('nav').innerHTML=pages.map((p,j)=>'<a class="'+(i===j?'active':'')+'" href="#'+routes[j]+'">'+icon(p)+p+'</a>').join('')
  ;[dashboard,runPage,casesPage,results][i]()
  scrollTo(0,0)

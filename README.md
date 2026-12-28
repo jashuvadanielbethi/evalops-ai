@@ -47,3 +47,14 @@ The CLI evaluates both policies and exits nonzero if the candidate misses the ga
 ![Run Evaluation](docs/Run.png)
 ![Test Cases](docs/Test.png)
 ![Results](docs/Results.png)
+
+## Deploy to Vercel
+
+1. In Vercel, open the evalops-ai project and connect the GitHub repository under Settings → Git. Set the production branch to main.
+2. Under Settings → Build and Deployment, use the repository root (./) and Framework Preset **Other**. Clear custom build, install and output overrides. The checked-in vercel.json runs `python3 build.py` and publishes `dist`. No API keys or package installs are needed.
+3. Push to main or use Deployments → Redeploy for the current main commit. Check that the deployment is marked Production and the domain evalops-ai.vercel.app is assigned under Settings → Domains.
+4. Open https://evalops-ai.vercel.app/ and refresh. Run an evaluation, then reload /#results. The direct paths /dashboard, /run, /cases and /results also serve the app.
+
+The build evaluates both agents into baseline.json. The Python function at /api/run executes new evaluations without writing to the server filesystem. The public endpoint disables the paid judge. The latest 50 additional runs persist in localStorage for the current browser and origin. Clearing site data removes these runs. The local Python server continues to use SQLite.
+
+To check the production assets locally, run `python3 build.py`. Deploy from the repository root so Vercel includes the Python function alongside the static files.

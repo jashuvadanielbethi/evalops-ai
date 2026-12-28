@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/run.py": {"includeFiles": "{engine.py,judge.py,test_cases.csv}"}
+  },
+  "rewrites": [
+    {"source": "/dashboard", "destination": "/index.html"},
+    {"source": "/run", "destination": "/index.html"},
+    {"source": "/cases", "destination": "/index.html"},
+    {"source": "/results", "destination": "/index.html"}
+  ]
+}

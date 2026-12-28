@@ -10,3 +10,6 @@ venv/
 *.log
 *.pem
 secrets.*
+
+dist/
+.vercel/
