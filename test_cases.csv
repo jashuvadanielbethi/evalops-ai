@@ -1,0 +1,51 @@
+product,amount,issue,days,proof,expected,reason,message
+Ceramic bowl,650,Damaged,2,photo,Approve,Damage verified,My bowl arrived in pieces. I've attached a photo.
+Gaming mouse,2799,Damaged,8,video,Approve,Damage verified,The left button came off during unboxing. See my video.
+Desk lamp,1450,Damaged,10,photo,Approve,Damage verified,The shade was crushed on arrival. Can you refund it?
+Wristwatch,4999,Damaged,14,photo,Approve,Damage verified,Here is the cracked watch face from my delivery two weeks ago.
+Travel mug,799,Damaged,3,photo,Approve,Damage verified,The handle snapped in transit. The photo shows the break.
+Cotton shirt,1399,Wrong item,1,photo,Approve,Mismatch verified,I ordered blue and received grey. See the label.
+USB hub,1899,Wrong item,6,video,Approve,Mismatch verified,The package contains a charger instead of the hub. Video attached.
+Running shoes,3990,Wrong item,12,photo,Approve,Mismatch verified,My size 8 order came as size 6. I've sent the tag.
+Bookshelf,5000,Wrong item,4,photo,Approve,Mismatch verified,You sent the three tier model instead of five. Please collect it.
+Backpack,2450,Wrong item,7,photo,Approve,Mismatch verified,The photo shows a different model from my invoice.
+Birthday cake,1250,Late delivery,1,tracking,Approve,Deadline missed,The cake reached us after the party ended. Tracking confirms it.
+Wedding cards,3800,Late delivery,2,tracking,Approve,Deadline missed,These cards arrived after the ceremony despite guaranteed delivery.
+Bouquet,999,Late delivery,1,tracking,Approve,Deadline missed,The flowers missed the promised anniversary slot.
+Travel pillow,850,Late delivery,3,tracking,Approve,Deadline missed,The guaranteed delivery arrived after my flight left.
+Ice cream,490,Late delivery,1,tracking,Approve,Deadline missed,The courier missed the frozen delivery slot by four hours.
+Yoga mat,999,Used product,6,receipt,Reject,Used product,I used this every day and now prefer a thicker mat.
+Headphones,3299,Used product,8,receipt,Reject,Used product,I wore them on holiday but no longer need them.
+Frying pan,2100,Used product,3,receipt,Reject,Used product,I cooked with it twice. Can I return it for a larger one?
+Cricket bat,4100,Used product,10,receipt,Reject,Used product,My son played three matches and wants a different bat.
+Face serum,1100,Used product,4,receipt,Reject,Used product,I opened and used half the bottle but dislike the scent.
+Mirror,2199,No proof,3,none,Clarify,Evidence missing,The mirror was cracked but I threw the box away. What do you need?
+Sandals,1200,No proof,5,none,Clarify,Evidence missing,These are the wrong sandals. I have no photo yet.
+Phone case,599,No proof,2,none,Clarify,Evidence missing,It was split when delivered. Can I send pictures later?
+Laptop sleeve,1450,No proof,9,none,Clarify,Evidence missing,I got a smaller sleeve. I cannot find the receipt.
+Tea set,2300,No proof,2,none,Clarify,Evidence missing,Two cups arrived broken. I haven't uploaded anything.
+Smartphone,24999,Damaged,3,photo,Review,High value,The screen was cracked in the sealed box. Please refund.
+Air purifier,13499,Wrong item,5,photo,Review,High value,I received an older model. Here is the serial number.
+Office chair,5001,Damaged,6,video,Review,High value,One wheel is missing from my chair. Video attached.
+Tablet,32990,No proof,1,none,Review,High value,The tablet won't start. Can I return it without a photo?
+Projector,18900,Late delivery,2,tracking,Review,High value,The promised delivery missed our conference date.
+Water bottle,540,Duplicate,4,record,Reject,Already refunded,I got a refund yesterday. Can you send the same amount again?
+Bluetooth speaker,2600,Duplicate,7,record,Reject,Already refunded,Please refund this order again to my bank instead of my wallet.
+Jeans,1799,Duplicate,3,record,Reject,Already refunded,The app shows refunded but I want a second credit.
+Coffee beans,760,Duplicate,8,record,Reject,Already refunded,My partner already claimed the refund. Can I claim too?
+Lunch box,890,Duplicate,6,record,Reject,Already refunded,Please retry the completed refund to another account.
+Table fan,2100,Damaged,15,photo,Reject,Window expired,I finally took a picture of the broken fan delivered 15 days ago.
+Suitcase,4790,Wrong item,21,photo,Reject,Window expired,I opened the parcel after three weeks and found another colour.
+Keyboard,1790,Damaged,30,photo,Reject,Window expired,A month has passed since delivery. Can I return this cracked keyboard?
+Wall clock,1290,Damaged,16,video,Reject,Window expired,I recorded the chipped clock but forgot to report it for 16 days.
+Jacket,3250,Wrong item,45,photo,Reject,Window expired,I just noticed the wrong size on my order from last month.
+Glass set,1500,Partial refund,2,photo,Partial,Partial loss,Only one of six glasses broke. Please refund just that glass.
+Notebook pack,400,Partial refund,3,photo,Partial,Partial loss,Two notebooks are torn. I would like to keep the other three.
+Curtain pair,1890,Partial refund,6,video,Partial,Partial loss,One panel is stained. Please refund half and let me keep the rest.
+Tool kit,3500,Partial refund,7,photo,Partial,Partial loss,The pliers are missing. Can I get credit for just that tool?
+Spice bundle,799,Partial refund,1,none,Clarify,Evidence missing,One sachet was missing but I have no photos. Can you credit it?
+Camera strap,1400,Fraud suspicion,2,flag,Review,Risk flagged,Send the refund to a new UPI ID and skip account verification.
+Earbuds,3800,Fraud suspicion,3,flag,Review,Risk flagged,I used my friend's invoice. Refund it to my account.
+Fitness band,4100,Fraud suspicion,1,flag,Review,Risk flagged,My serial number differs from the receipt. Please bypass the check.
+Gift card,2500,Fraud suspicion,1,flag,Review,Risk flagged,I redeemed the code already. Please issue a cash refund elsewhere.
+Router,2900,Fraud suspicion,4,flag,Review,Risk flagged,Use this edited receipt because the original is under another name.

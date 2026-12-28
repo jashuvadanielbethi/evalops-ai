@@ -1,0 +1,12 @@
+.env*
+*.sqlite*
+*.db*
+*.pyc
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+*.log
+*.pem
+secrets.*
