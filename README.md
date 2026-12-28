@@ -1,5 +1,6 @@
 # EvalOps AI
 **LLM Evaluation Pipeline**
+An automated LLM evaluation pipeline that benchmarks AI support agents across 50 refund scenarios, measuring accuracy, policy compliance, relevance, latency, and cost, with interactive dashboards and CI/CD quality gates.
 
 Refund agents can follow the wrong policy even when their answers sound persuasive. EvalOps AI replays the same 50 labeled cases against two local agents and shows where their decisions diverge. It uses no external model by default.
 
